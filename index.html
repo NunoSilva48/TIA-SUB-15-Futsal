@@ -2,446 +2,552 @@
 <html lang="pt-PT">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#0b192c" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>Futsal Sub-15 Mobile — Observação</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Observação Futsal Sub-15 — Interassociações</title>
   <style>
     :root {
-      --bg: #f1f5f9;
+      --bg: #f4f6f9;
       --surface: #ffffff;
       --surface-alt: #f8fafc;
       --text: #0f172a;
       --muted: #64748b;
       --border: #e2e8f0;
-      --navy: #0b192c;
       --primary: #0f4c81;
+      --primary-hover: #0b3961;
       --primary-soft: #e0eefb;
       --accent: #0d9488;
-      --ref3-bg: #bfdbfe;
-      --ref3-bd: #60a5fa;
-      --ref3-tx: #1e3a8a;
-      --ref2-bg: #3b82f6;
-      --ref2-bd: #1d4ed8;
-      --ref2-tx: #ffffff;
-      --ref1-bg: #15803d;
-      --ref1-bd: #14532d;
-      --ref1-tx: #ffffff;
-      --radius: 14px;
-      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --accent-soft: #ccfbf1;
+      --sidebar-w: 256px;
+      --radius: 12px;
+      --shadow: 0 1px 3px rgba(15,23,42,0.06), 0 4px 12px rgba(15,23,42,0.04);
     }
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    * { box-sizing: border-box; }
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
       background: var(--bg);
       color: var(--text);
-      padding-bottom: calc(74px + var(--safe-bottom));
+      display: flex;
+      min-height: 100vh;
     }
-    .app-header {
+    .sidebar {
+      width: var(--sidebar-w);
+      background: #0b192c;
+      color: #e2e8f0;
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      top: 0; left: 0; bottom: 0;
+      z-index: 40;
+      transition: transform 0.25s ease;
+    }
+    .sidebar-header { padding: 20px 18px 16px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .sidebar-header h1 { margin: 0; font-size: 15px; font-weight: 700; color: #fff; }
+    .sidebar-header p { margin: 4px 0 0; font-size: 12px; color: #94a3b8; }
+    .nav-section-label {
+      padding: 14px 18px 6px; font-size: 10px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.08em; color: #64748b;
+    }
+    .nav-list { list-style: none; margin: 0; padding: 0 10px; display: flex; flex-direction: column; gap: 4px; }
+    .nav-btn {
+      width: 100%; display: flex; align-items: center; justify-content: space-between;
+      padding: 11px 12px; border: none; border-radius: 9px; background: transparent;
+      color: #cbd5e1; font-size: 13.5px; font-weight: 500; cursor: pointer; text-align: left;
+    }
+    .nav-btn:hover { background: rgba(255,255,255,0.07); color: #fff; }
+    .nav-btn.active { background: var(--primary); color: #fff; font-weight: 600; }
+    .nav-btn.final-tab.active { background: var(--accent); color: #fff; }
+    .nav-badge { font-size: 11px; padding: 2px 7px; border-radius: 999px; background: rgba(255,255,255,0.12); color: #f8fafc; }
+    .sidebar-footer { margin-top: auto; padding: 14px; border-top: 1px solid rgba(255,255,255,0.08); display: flex; flex-direction: column; gap: 8px; }
+    .btn-ghost {
+      width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.15);
+      background: rgba(255,255,255,0.05); color: #e2e8f0; font-size: 12px; cursor: pointer;
+    }
+    .btn-ghost:hover { background: rgba(255,255,255,0.12); }
+    .main { margin-left: var(--sidebar-w); flex: 1; display: flex; flex-direction: column; min-width: 0; }
+    .topbar {
+      background: var(--surface); border-bottom: 1px solid var(--border); padding: 14px 24px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
       position: sticky; top: 0; z-index: 30;
-      background: var(--navy); color: #fff;
-      padding: 12px 16px;
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      box-shadow: 0 2px 10px rgba(11,25,44,0.18);
     }
-    .app-header h1 { margin: 0; font-size: 16px; font-weight: 700; }
-    .app-header p { margin: 2px 0 0; font-size: 11.5px; color: #94a3b8; }
-    .hdr-btn {
-      border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.1);
-      color: #fff; border-radius: 9px; padding: 7px 10px; font-size: 12px; font-weight: 600; cursor: pointer;
-    }
-    .container { padding: 12px 14px 24px; max-width: 780px; margin: 0 auto; }
-    .card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 12px 14px; margin-bottom: 12px; box-shadow: 0 1px 3px rgba(15,23,42,0.05);
-    }
-    .obs-strip {
-      display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 10px;
-      scrollbar-width: none;
-    }
-    .obs-strip::-webkit-scrollbar { display: none; }
-    .obs-pill {
-      flex: 0 0 auto; border: 1px solid var(--border); background: var(--surface-alt);
-      color: var(--text); border-radius: 999px; padding: 7px 12px; font-size: 12.5px; font-weight: 600; cursor: pointer;
-    }
-    .obs-pill.active { background: var(--primary); border-color: var(--primary); color: #fff; }
-    .group-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
-    .chip {
-      border: 1px solid var(--border); background: var(--surface-alt); color: var(--text);
-      border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 600; cursor: pointer;
-    }
-    .chip.active { background: var(--navy); border-color: var(--navy); color: #fff; }
-    .team-scroller {
-      display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px;
-    }
-    .team-card {
-      flex: 0 0 132px; border: 1px solid var(--border); background: var(--surface);
-      border-radius: 11px; padding: 9px 10px; text-align: left; cursor: pointer;
-    }
-    .team-card.active { border-color: var(--primary); background: var(--primary-soft); box-shadow: inset 0 0 0 1px var(--primary); }
-    .team-card-name { font-weight: 700; font-size: 12.5px; display: flex; justify-content: space-between; }
-    .team-card-sub { font-size: 11px; color: var(--muted); margin-top: 3px; }
-    .player-picker-btn {
-      width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border);
-      background: var(--surface); text-align: left; cursor: pointer;
-    }
-    .player-picker-btn.ref-3 { background: var(--ref3-bg); border-color: var(--ref3-bd); color: var(--ref3-tx); }
-    .player-picker-btn.ref-2 { background: var(--ref2-bg); border-color: var(--ref2-bd); color: var(--ref2-tx); }
-    .player-picker-btn.ref-1 { background: var(--ref1-bg); border-color: var(--ref1-bd); color: var(--ref1-tx); }
-    .ref-legend { display: flex; flex-wrap: wrap; gap: 8px; font-size: 11px; color: var(--muted); margin-top: 8px; }
-    .ref-dot { width: 11px; height: 11px; border-radius: 3px; display: inline-block; vertical-align: -1px; margin-right: 4px; border: 1px solid rgba(0,0,0,0.15); }
-    .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
-    .kpi-box { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 11px; padding: 9px 10px; text-align: center; }
-    .kpi-lbl { font-size: 10px; text-transform: uppercase; color: var(--muted); font-weight: 700; }
-    .kpi-num { font-size: 18px; font-weight: 800; color: var(--primary); margin-top: 2px; }
-    .dim-card { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-bottom: 10px; }
-    .dim-head { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; margin-bottom: 8px; }
-    .crit-item { padding: 8px 0; border-top: 1px dashed #e2e8f0; }
-    .crit-item:first-of-type { border-top: none; padding-top: 0; }
-    .crit-name { font-size: 12.5px; font-weight: 600; margin-bottom: 6px; }
-    .scale-row { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
-    .scale-btn {
-      height: 42px; border-radius: 9px; border: 1px solid var(--border);
-      background: #fff; font-size: 14px; font-weight: 700; cursor: pointer;
-    }
-    .scale-btn.active { background: var(--primary); border-color: var(--primary); color: #fff; }
-    .nav-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
-    .btn { padding: 12px 14px; border-radius: 11px; border: 1px solid var(--border); background: var(--surface); font-size: 13.5px; font-weight: 700; cursor: pointer; }
+    .topbar-left { display: flex; align-items: center; gap: 12px; }
+    .mobile-menu-btn { display: none; border: 1px solid var(--border); background: var(--surface); border-radius: 8px; padding: 8px 10px; font-size: 16px; cursor: pointer; }
+    .topbar-title { margin: 0; font-size: 18px; font-weight: 700; }
+    .topbar-sub { font-size: 12.5px; color: var(--muted); }
+    .topbar-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .btn { padding: 8px 14px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 13px; font-weight: 600; cursor: pointer; }
+    .btn:hover { background: var(--surface-alt); }
     .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
     .btn-accent { background: var(--accent); border-color: var(--accent); color: #fff; }
-    .btn-danger { background: #fef2f2; border-color: #fecaca; color: #b91c1c; }
-    .bottom-nav {
-      position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
-      background: var(--surface); border-top: 1px solid var(--border);
-      display: grid; grid-template-columns: 1fr 1fr 1fr;
-      padding: 6px 8px calc(6px + var(--safe-bottom));
-    }
-    .bnav-btn { border: none; background: transparent; color: var(--muted); font-size: 11.5px; font-weight: 700; padding: 6px 4px; border-radius: 10px; cursor: pointer; }
-    .bnav-btn.active { background: var(--primary-soft); color: var(--primary); }
-    .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(15,23,42,0.55); z-index: 60;
-      display: none; align-items: flex-end; justify-content: center;
-    }
-    .modal-backdrop.open { display: flex; }
-    .modal-sheet {
-      background: var(--surface); width: 100%; max-width: 780px; max-height: 82vh;
-      border-radius: 18px 18px 0 0; padding: 14px; overflow-y: auto;
-    }
-    .player-row {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      padding: 11px 12px; border: 1px solid var(--border); border-radius: 11px; margin-bottom: 7px; cursor: pointer;
-    }
-    .player-row.ref-3 { background: var(--ref3-bg); border-color: var(--ref3-bd); color: var(--ref3-tx); }
-    .player-row.ref-2 { background: var(--ref2-bg); border-color: var(--ref2-bd); color: var(--ref2-tx); }
-    .player-row.ref-1 { background: var(--ref1-bg); border-color: var(--ref1-bd); color: var(--ref1-tx); }
-    .rank-card { border: 1px solid var(--border); border-radius: 12px; padding: 11px 12px; margin-bottom: 8px; background: var(--surface); display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-    .rank-score { font-size: 16px; font-weight: 800; color: var(--primary); white-space: nowrap; }
-    textarea, select, input { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; font-size: 13.5px; background: #fff; font-family: inherit; }
+    .btn-danger-outline { color: #b91c1c; border-color: #fecaca; background: #fef2f2; }
+    .content { padding: 20px 24px 48px; max-width: 1440px; width: 100%; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px 18px; margin-bottom: 16px; }
+    .observer-rename-row { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+    .observer-rename-row label { font-size: 12.5px; font-weight: 600; color: var(--muted); }
+    .observer-rename-row input { padding: 6px 10px; border: 1px solid var(--border); border-radius: 7px; font-size: 13px; width: 240px; }
+    .group-filters { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+    .chip { padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface-alt); font-size: 12.5px; font-weight: 600; cursor: pointer; }
+    .chip.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .team-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 8px; }
+    .team-btn { padding: 9px 11px; border-radius: 9px; border: 1px solid var(--border); background: var(--surface); text-align: left; cursor: pointer; display: flex; flex-direction: column; gap: 3px; }
+    .team-btn:hover { border-color: var(--primary); background: var(--primary-soft); }
+    .team-btn.selected { border-color: var(--primary); background: var(--primary-soft); box-shadow: inset 0 0 0 1px var(--primary); }
+    .team-btn-top { display: flex; justify-content: space-between; align-items: center; font-weight: 700; font-size: 13px; }
+    .group-tag { font-size: 10px; padding: 1px 6px; border-radius: 6px; background: #e2e8f0; color: #334155; }
+    .team-btn-meta { font-size: 11px; color: var(--muted); }
+    .workspace { display: grid; grid-template-columns: 320px 1fr; gap: 16px; align-items: start; }
+    .player-list { display: flex; flex-direction: column; gap: 6px; }
+    .player-item { padding: 10px 12px; border-radius: 9px; border: 1px solid var(--border); background: var(--surface); cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .player-item:hover { border-color: var(--primary); }
+    .player-item.active { border-color: var(--primary); background: var(--primary-soft); }
+    .player-num { font-weight: 800; font-size: 13px; color: var(--primary); min-width: 24px; }
+    .player-name { font-size: 13px; font-weight: 600; line-height: 1.25; }
+    .player-pos { font-size: 11px; color: var(--muted); }
+    .score-pill { font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 999px; background: var(--accent-soft); color: #0f766e; white-space: nowrap; }
+    .score-pill.empty { background: #f1f5f9; color: #94a3b8; }
+    .eval-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--border); margin-bottom: 16px; }
+    .kpis { display: flex; gap: 10px; flex-wrap: wrap; }
+    .kpi { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 9px; padding: 8px 12px; min-width: 96px; }
+    .kpi-label { font-size: 10.5px; color: var(--muted); text-transform: uppercase; }
+    .kpi-val { font-size: 17px; font-weight: 800; color: var(--primary); }
+    .dim-block { margin-bottom: 16px; padding: 14px; border-radius: 10px; background: var(--surface-alt); border: 1px solid var(--border); }
+    .dim-title { display: flex; justify-content: space-between; align-items: center; font-size: 13.5px; font-weight: 700; margin-bottom: 10px; }
+    .criterion-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 0; border-top: 1px dashed #e2e8f0; }
+    .criterion-row:first-of-type { border-top: none; }
+    .criterion-label { font-size: 13px; font-weight: 500; }
+    .scale-group { display: flex; gap: 4px; }
+    .scale-btn { width: 34px; height: 34px; border-radius: 7px; border: 1px solid var(--border); background: #fff; font-weight: 700; font-size: 13px; cursor: pointer; }
+    .scale-btn:hover { border-color: var(--primary); }
+    .scale-btn.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .legend-bar { font-size: 12px; color: var(--muted); background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 9px 12px; margin-bottom: 14px; }
+    textarea, select { width: 100%; padding: 9px 11px; border: 1px solid var(--border); border-radius: 8px; font-family: inherit; font-size: 13px; background: #fff; }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; background: #fff; }
+    th, td { padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: left; white-space: nowrap; }
+    th { background: var(--surface-alt); font-weight: 700; color: #334155; position: sticky; top: 0; }
+    .num-col { text-align: right; font-variant-numeric: tabular-nums; }
+    .filters-bar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+    .filters-bar select, .filters-bar input { width: auto; min-width: 180px; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 13px; }
     .toast {
-      position: fixed; left: 50%; bottom: calc(82px + var(--safe-bottom)); transform: translateX(-50%);
-      background: #0f172a; color: #fff; padding: 9px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 600;
-      opacity: 0; pointer-events: none; transition: opacity 0.2s; z-index: 80;
+      position: fixed; bottom: 20px; right: 20px; background: #0f172a; color: #fff;
+      padding: 10px 16px; border-radius: 10px; font-size: 13px; font-weight: 600; z-index: 100;
+      opacity: 0; transform: translateY(8px); transition: opacity 0.2s, transform 0.2s; pointer-events: none;
     }
-    .toast.show { opacity: 1; }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    @media (max-width: 900px) {
+      .sidebar { transform: translateX(-100%); }
+      .sidebar.open { transform: translateX(0); }
+      .main { margin-left: 0; }
+      .mobile-menu-btn { display: inline-flex; }
+      .workspace { grid-template-columns: 1fr; }
+    }
+
+    .player-item.ref-3 { background: #f0f9ff; border-color: #bae6fd; }
+    .player-item.ref-3:hover { border-color: #7dd3fc; }
+    .player-item.ref-2 { background: #dbeafe; border-color: #93c5fd; }
+    .player-item.ref-2:hover { border-color: #60a5fa; }
+    .player-item.ref-1 { background: #93c5fd; border-color: #2563eb; }
+    .player-item.ref-1:hover { border-color: #1d4ed8; }
+    .player-item.ref-1 .player-pos { color: #1e3a8a; }
+    .player-item.active { border-color: var(--primary); box-shadow: inset 0 0 0 2px var(--primary); }
+    .player-item.active:not(.ref-1):not(.ref-2):not(.ref-3) { background: var(--primary-soft); }
+    .ref-legend {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px;
+      font-size: 11px; color: var(--muted);
+    }
+    .ref-legend-item { display: inline-flex; align-items: center; gap: 5px; }
+    .ref-swatch {
+      width: 12px; height: 12px; border-radius: 3px; border: 1px solid #cbd5e1; display: inline-block;
+    }
+    .ref-swatch.s0 { background: #ffffff; }
+    .ref-swatch.s3 { background: #f0f9ff; border-color: #bae6fd; }
+    .ref-swatch.s2 { background: #dbeafe; border-color: #93c5fd; }
+    .ref-swatch.s1 { background: #93c5fd; border-color: #2563eb; }
+    .ref-badge {
+      display: inline-block; font-size: 10px; font-weight: 700; padding: 1px 5px;
+      border-radius: 4px; margin-left: 4px; background: rgba(15,76,129,0.12); color: #0f4c81;
+    }
+    .player-item.ref-1 .ref-badge { background: #1e3a8a; color: #fff; }
   </style>
 </head>
 <body>
-  <header class="app-header">
-    <div>
-      <h1>Futsal Sub-15 · Mobile</h1>
-      <p id="headerSub">264 atletas · 22 seleções</p>
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <h1>Futsal Sub-15</h1>
+      <p>Interassociações · Coimbra</p>
     </div>
-    <button class="hdr-btn" onclick="exportCSV()">CSV</button>
-  </header>
+    <div class="nav-section-label">Espaço dos Observadores</div>
+    <ul class="nav-list" id="observerTabs"></ul>
+    <div class="nav-section-label">Consolidação</div>
+    <ul class="nav-list">
+      <li>
+        <button class="nav-btn final-tab" id="tabFinal" onclick="selectTab('final')">
+          <span>Médias Finais (5 Obs.)</span>
+          <span class="nav-badge" id="badgeFinal">0</span>
+        </button>
+      </li>
+    </ul>
+    <div class="sidebar-footer">
+      <button class="btn-ghost" onclick="exportCSV()">Exportar Médias (CSV)</button>
+      <button class="btn-ghost" onclick="resetAll()">Limpar Avaliações Locais</button>
+    </div>
+  </aside>
 
-  <main class="container" id="viewRoot"></main>
-
-  <div class="modal-backdrop" id="playerModal" onclick="if(event.target===this)closeModal()">
-    <div class="modal-sheet">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-        <strong id="modalTitle">Selecionar Jogador</strong>
-        <button class="btn" style="padding:6px 10px;" onclick="closeModal()">Fechar</button>
+  <div class="main">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="mobile-menu-btn" onclick="toggleSidebar()">☰</button>
+        <div>
+          <h2 class="topbar-title" id="topbarTitle">Observador 1</h2>
+          <div class="topbar-sub" id="topbarSub">264 atletas · 22 seleções · Guarda no Grupo C</div>
+        </div>
       </div>
-      <div id="modalList"></div>
-    </div>
+      <div class="topbar-actions" id="topbarActions"></div>
+    </header>
+    <main class="content" id="appContent"></main>
   </div>
-
-  <nav class="bottom-nav">
-    <button class="bnav-btn active" id="bnavEval" onclick="setScreen('eval')">Avaliar</button>
-    <button class="bnav-btn" id="bnavFinal" onclick="setScreen('final')">Médias Finais</button>
-    <button class="bnav-btn" id="bnavTools" onclick="setScreen('tools')">Dados / Obs.</button>
-  </nav>
-
   <div class="toast" id="toast"></div>
 
   <script>
     const ATHLETES = [{"num": 1, "team": "Algarve", "group": "B", "name": "Dinis Bueno De Almeida", "pos": "GUARDA-REDES", "dob": "2012-08-08", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 2, "team": "Algarve", "group": "B", "name": "Ivo Sequeira Valentim", "pos": "FIXO", "dob": "2012-04-06", "year": null, "month": null, "quarter": "", "ref": 1}, {"num": 3, "team": "Algarve", "group": "B", "name": "Rodrigo Estácio Correia", "pos": "ALA", "dob": "2012-11-09", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 4, "team": "Algarve", "group": "B", "name": "Lucas Gonçalves Martins", "pos": "FIXO", "dob": "2012-08-23", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 5, "team": "Algarve", "group": "B", "name": "Santiago Manuel Teixeira Rodrigues", "pos": "ALA", "dob": "2012-09-25", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 6, "team": "Algarve", "group": "B", "name": "Tomás Francisco Isidoro Cavaco", "pos": "ALA", "dob": "2012-06-09", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 7, "team": "Algarve", "group": "B", "name": "Diogo Leonardo Modesto Pires", "pos": "ALA", "dob": "2012-04-13", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 8, "team": "Algarve", "group": "B", "name": "Pedro Afonso Romão Aleixo", "pos": "ALA", "dob": "2012-10-30", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 9, "team": "Algarve", "group": "B", "name": "Claudio Alexandre Simões Joaquim", "pos": "ALA", "dob": "2012-08-26", "year": null, "month": null, "quarter": "", "ref": 3}, {"num": 10, "team": "Algarve", "group": "B", "name": "Tiago Miguel Martins Anica", "pos": "PIVOT", "dob": "2012-01-01", "year": null, "month": null, "quarter": "", "ref": 1}, {"num": 11, "team": "Algarve", "group": "B", "name": "Francisco Pedro De Moura Murtinha De Sousa Estêvão", "pos": "PIVOT", "dob": "2013-03-21", "year": null, "month": null, "quarter": "", "ref": 2}, {"num": 12, "team": "Algarve", "group": "B", "name": "Salvador de Sales Gomes e Teixeira Pereira", "pos": "GUARDA-REDES", "dob": "2012-06-26", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 1, "team": "Angra do Heroísmo", "group": "B", "name": "Guilherme Manuel Pires Bettencourt", "pos": "GUARDA-REDES", "dob": "2013-02-14", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 2, "team": "Angra do Heroísmo", "group": "B", "name": "Tomás Sousa Rocha", "pos": "FIXO", "dob": "2013-07-02", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 3, "team": "Angra do Heroísmo", "group": "B", "name": "Diego Ourique Pimentel", "pos": "FIXO/ALA", "dob": "2012-10-07", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 4, "team": "Angra do Heroísmo", "group": "B", "name": "Tomás Francisco Mendonça Ferreira", "pos": "PIVÔ/FIXO", "dob": "2013-06-06", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 5, "team": "Angra do Heroísmo", "group": "B", "name": "Dinis Botelho Rocha Lourenço", "pos": "ALA/PIVÔ", "dob": "2013-05-16", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 6, "team": "Angra do Heroísmo", "group": "B", "name": "Miguel Alexandre Costa Bettencourt", "pos": "ALA", "dob": "2013-03-05", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 7, "team": "Angra do Heroísmo", "group": "B", "name": "Dilan Alves Rocha", "pos": "ALA/PIVÔ", "dob": "2012-09-05", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 8, "team": "Angra do Heroísmo", "group": "B", "name": "Zairo Borges Pimentel", "pos": "PIVÔ/ALA", "dob": "2013-07-13", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 9, "team": "Angra do Heroísmo", "group": "B", "name": "Gustavo Miguel Pacheco Flores", "pos": "ALA", "dob": "2013-06-18", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 10, "team": "Angra do Heroísmo", "group": "B", "name": "Gustavo Miguel Mendonça Lima", "pos": "ALA/FIXO", "dob": "2012-04-04", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 11, "team": "Angra do Heroísmo", "group": "B", "name": "Afonso Dinis Silva dos Santos", "pos": "PIVÔ", "dob": "2012-06-07", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 12, "team": "Angra do Heroísmo", "group": "B", "name": "Vasco Costa de Melo", "pos": "GUARDA-REDES", "dob": "2012-02-20", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 1, "team": "Aveiro", "group": "B", "name": "Afonso Fevereiro Peixoto", "pos": "GUARDA-REDES", "dob": "2012-06-08", "year": null, "month": null, "quarter": "", "ref": 2}, {"num": 2, "team": "Aveiro", "group": "B", "name": "Gonçalo Almeida Silva", "pos": "ALA", "dob": "2012-02-17", "year": null, "month": null, "quarter": "", "ref": 3}, {"num": 3, "team": "Aveiro", "group": "B", "name": "Martim Miguel Borges Neves", "pos": "ALA", "dob": "2014-02-07", "year": null, "month": null, "quarter": "", "ref": 2}, {"num": 4, "team": "Aveiro", "group": "B", "name": "Fernando Marques Pinto", "pos": "ALA", "dob": "2012-11-28", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 5, "team": "Aveiro", "group": "B", "name": "Francisco Manuel Silva Ferreira", "pos": "FIXO", "dob": "2012-10-16", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 6, "team": "Aveiro", "group": "B", "name": "João Gabriel Reis Brandão", "pos": "ALA-PIVÔ", "dob": "2012-04-27", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 7, "team": "Aveiro", "group": "B", "name": "Lucas Filipe Durão Sousa", "pos": "FIXO", "dob": "2012-05-14", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 8, "team": "Aveiro", "group": "B", "name": "Gabriel Ferreira Oliveira", "pos": "PIVÔ", "dob": "2012-02-21", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 9, "team": "Aveiro", "group": "B", "name": "Miguel Alexandre Tavares Chipelo", "pos": "PIVÔ", "dob": "2012-07-13", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 10, "team": "Aveiro", "group": "B", "name": "João Ronaldo Ferreira Pinho", "pos": "FIXO-ALA", "dob": "2012-05-08", "year": null, "month": null, "quarter": "", "ref": 2}, {"num": 11, "team": "Aveiro", "group": "B", "name": "Samuel Paiva Santos", "pos": "FIXO", "dob": "2012-02-20", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 12, "team": "Aveiro", "group": "B", "name": "André Gonçalves Pinto Reis", "pos": "GUARDA-REDES", "dob": "2012-08-04", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 1, "team": "Beja", "group": "C", "name": "Francisco Teles", "pos": "GUARDA-REDES", "dob": "2013-07-20", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 2, "team": "Beja", "group": "C", "name": "Francisco Silva", "pos": "FIXO", "dob": "2012-01-13", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 3, "team": "Beja", "group": "C", "name": "Dinis Campaniço", "pos": "ALA/FIXO", "dob": "2012-04-10", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 4, "team": "Beja", "group": "C", "name": "Antonio Colaço", "pos": "ALA", "dob": "2012-05-09", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 5, "team": "Beja", "group": "C", "name": "Diogo Mancoca", "pos": "ALA", "dob": "2012-04-15", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 6, "team": "Beja", "group": "C", "name": "Tomas Soares", "pos": "ALA", "dob": "2013-04-13", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 7, "team": "Beja", "group": "C", "name": "Gabriel Romano", "pos": "ALA", "dob": "2013-01-18", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 8, "team": "Beja", "group": "C", "name": "Nuno Pulido", "pos": "ALA", "dob": "2012-03-12", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 9, "team": "Beja", "group": "C", "name": "Miguel Martins", "pos": "PIVOT", "dob": "2012-06-10", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 10, "team": "Beja", "group": "C", "name": "Alexandre Larguinho", "pos": "PIVOT", "dob": "2012-06-08", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 11, "team": "Beja", "group": "C", "name": "Dário Pop", "pos": "FIXO", "dob": "2012-10-26", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 12, "team": "Beja", "group": "C", "name": "David Coelho", "pos": "GUARDA-REDES", "dob": "2012-09-01", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 1, "team": "Braga", "group": "A", "name": "Manuel Pedro Vieira Da Silva", "pos": "GUARDA-REDES", "dob": "2012-08-25", "year": null, "month": null, "quarter": "", "ref": 2}, {"num": 2, "team": "Braga", "group": "A", "name": "José Miguel Teixeira Vieira", "pos": "FIXO", "dob": "2012-01-23", "year": null, "month": null, "quarter": "", "ref": 2}, {"num": 3, "team": "Braga", "group": "A", "name": "Francisco Guedes Salgado Bezerra", "pos": "ALA", "dob": "2012-10-25", "year": null, "month": null, "quarter": "", "ref": 1}, {"num": 4, "team": "Braga", "group": "A", "name": "João Vitor Alves Barros", "pos": "ALA", "dob": "2012-07-20", "year": null, "month": null, "quarter": "", "ref": 2}, {"num": 5, "team": "Braga", "group": "A", "name": "Diogo Neves Antunes", "pos": "ALA/PIVÔ", "dob": "2012-06-11", "year": null, "month": null, "quarter": "", "ref": 3}, {"num": 6, "team": "Braga", "group": "A", "name": "Gonçalo Alexandre da Silva Vieira", "pos": "PIVÔ", "dob": "2012-01-27", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 7, "team": "Braga", "group": "A", "name": "Martim Sá Baeta", "pos": "ALA", "dob": "2013-03-11", "year": null, "month": null, "quarter": "", "ref": 1}, {"num": 8, "team": "Braga", "group": "A", "name": "Tomás Pinto Pereira", "pos": "FIXO", "dob": "2012-01-08", "year": null, "month": null, "quarter": "", "ref": 3}, {"num": 9, "team": "Braga", "group": "A", "name": "Miguel Ramos Tristão", "pos": "PIVÔ", "dob": "2012-10-26", "year": null, "month": null, "quarter": "", "ref": 3}, {"num": 10, "team": "Braga", "group": "A", "name": "Tomás Vieira Pereira", "pos": "ALA", "dob": "2013-05-06", "year": null, "month": null, "quarter": "", "ref": 1}, {"num": 11, "team": "Braga", "group": "A", "name": "Duarte Raposo Marques Soeiro de Miranda", "pos": "FIXO/ALA", "dob": "2012-04-20", "year": null, "month": null, "quarter": "", "ref": 3}, {"num": 12, "team": "Braga", "group": "A", "name": "Martim Azevedo Cunha", "pos": "GUARDA-REDES", "dob": "2012-04-21", "year": null, "month": null, "quarter": "", "ref": 3}, {"num": 1, "team": "Bragança", "group": "C", "name": "Martim Fernandes Caldeira", "pos": "GUARDA-REDES", "dob": "2012-07-09", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 2, "team": "Bragança", "group": "C", "name": "Gonçalo Pires André", "pos": "ALA", "dob": "2012-03-20", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 3, "team": "Bragança", "group": "C", "name": "Afonso Barreira Pires Martins", "pos": "FIXO", "dob": "2012-10-26", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 4, "team": "Bragança", "group": "C", "name": "Nelson José Penarroias Castilho Vaz", "pos": "FIXO", "dob": "2012-07-14", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 5, "team": "Bragança", "group": "C", "name": "Davide Rafael Correia Vicente", "pos": "ALA", "dob": "2012-08-06", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 6, "team": "Bragança", "group": "C", "name": "André Miguel Moreira Gonçalves", "pos": "ALA", "dob": "2012-11-20", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 7, "team": "Bragança", "group": "C", "name": "João Francisco Costa Martins", "pos": "ALA", "dob": "2013-06-07", "year": null, "month": null, "quarter": "", "ref": 3}, {"num": 8, "team": "Bragança", "group": "C", "name": "Martim Gonçalo Ruano", "pos": "FIXO", "dob": "2012-04-01", "year": null, "month": null, "quarter": "", "ref": 2}, {"num": 9, "team": "Bragança", "group": "C", "name": "Rui Miguel Parreira Carvalhal", "pos": "FIXO/PIVÔ", "dob": "2013-02-05", "year": null, "month": null, "quarter": "", "ref": 3}, {"num": 10, "team": "Bragança", "group": "C", "name": "David António Caseiro Victor", "pos": "ALA", "dob": "2013-10-05", "year": null, "month": null, "quarter": "", "ref": 3}, {"num": 11, "team": "Bragança", "group": "C", "name": "Tomás Cortinhas Garcia", "pos": "PIVÔ", "dob": "2012-06-02", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 12, "team": "Bragança", "group": "C", "name": "Rodrigo Gabriel Machado Aires", "pos": "GUARDA-REDES", "dob": "2012-06-04", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 1, "team": "Castelo Branco", "group": "B", "name": "David Domingues Coelho", "pos": "GUARDA-REDES", "dob": "2012-02-10", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 2, "team": "Castelo Branco", "group": "B", "name": "Dinis Gonçalo Gaspar Santos", "pos": "ALA/PIVÔ", "dob": "2012-01-07", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 3, "team": "Castelo Branco", "group": "B", "name": "João Vitor Santos Oliveira", "pos": "ALA/PIVÔ", "dob": "2012-07-11", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 4, "team": "Castelo Branco", "group": "B", "name": "Miguel Gonçalves Trindade", "pos": "UNIV", "dob": "2012-03-30", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 5, "team": "Castelo Branco", "group": "B", "name": "Guilherme Ribeiro Morais", "pos": "FIXO/ALA", "dob": "2012-01-12", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 6, "team": "Castelo Branco", "group": "B", "name": "Guilherme Manuel Geraldes Pereira", "pos": "PIVÔ", "dob": "2012-04-25", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 7, "team": "Castelo Branco", "group": "B", "name": "Gustavo De Melo Pereira Leite", "pos": "ALA", "dob": "2012-07-13", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 8, "team": "Castelo Branco", "group": "B", "name": "Lourenço Varanda Laranjeira", "pos": "FIXO", "dob": "2012-10-12", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 9, "team": "Castelo Branco", "group": "B", "name": "João De Melo Duarte Félix", "pos": "ALA", "dob": "2012-01-23", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 10, "team": "Castelo Branco", "group": "B", "name": "Guilherme Roque Vicente", "pos": "ALA", "dob": "2012-12-28", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 11, "team": "Castelo Branco", "group": "B", "name": "Salvador Antunes Vinhas", "pos": "ALA/FIXO", "dob": "2013-01-02", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 12, "team": "Castelo Branco", "group": "B", "name": "Afonso Pires Casteleira", "pos": "GUARDA-REDES", "dob": "2013-04-02", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 1, "team": "Coimbra", "group": "A", "name": "Gustavo Lourenço Duarte", "pos": "GUARDA-REDES", "dob": "2012-07-23", "year": null, "month": null, "quarter": "", "ref": 2}, {"num": 2, "team": "Coimbra", "group": "A", "name": "Guilherme Nuno Bernardes Gomes", "pos": "PIVOT", "dob": "2013-04-08", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 3, "team": "Coimbra", "group": "A", "name": "Gonçalo Ribeiro De Almeida", "pos": "FIXO", "dob": "2013-01-30", "year": null, "month": null, "quarter": "", "ref": 3}, {"num": 4, "team": "Coimbra", "group": "A", "name": "Santiago Rodrigues Cabral", "pos": "ALA", "dob": "2012-02-01", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 5, "team": "Coimbra", "group": "A", "name": "Tiago Afonso Fernandes Domingues", "pos": "ALA/PIVOT", "dob": "2013-09-14", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 6, "team": "Coimbra", "group": "A", "name": "Miguel Melo Lugão", "pos": "FIXO/ALA", "dob": "2012-03-08", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 7, "team": "Coimbra", "group": "A", "name": "Duarte Sequeira Rei", "pos": "ALA", "dob": "2012-04-27", "year": null, "month": null, "quarter": "", "ref": 3}, {"num": 8, "team": "Coimbra", "group": "A", "name": "Tiago Moreira Neves", "pos": "FIXO", "dob": "2013-06-06", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 9, "team": "Coimbra", "group": "A", "name": "Miguel Francisco Rodrigues Martinho", "pos": "ALA", "dob": "2012-11-13", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 10, "team": "Coimbra", "group": "A", "name": "André Palos Mendes", "pos": "FIXO/ALA", "dob": "2012-01-19", "year": null, "month": null, "quarter": "", "ref": 3}, {"num": 11, "team": "Coimbra", "group": "A", "name": "Duarte Borges Ferreira", "pos": "ALA", "dob": "2013-10-23", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 12, "team": "Coimbra", "group": "A", "name": "Salvador Colaço Costa", "pos": "GUARDA-REDES", "dob": "2012-01-12", "year": null, "month": null, "quarter": "", "ref": 2}, {"num": 1, "team": "Évora", "group": "B", "name": "André Filipe Borda De Água Martins", "pos": "GUARDA-REDES", "dob": "2012-09-11", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 2, "team": "Évora", "group": "B", "name": "Simão da Veiga de Sousa", "pos": "FIXO", "dob": "2012-07-04", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 3, "team": "Évora", "group": "B", "name": "João Ricardo Fialho Soldado", "pos": "FIXO/ALA", "dob": "2012-03-18", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 4, "team": "Évora", "group": "B", "name": "Raúl Caixinhas Branco Salvador", "pos": "FIXO/PIVOT", "dob": "2012-02-22", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 5, "team": "Évora", "group": "B", "name": "Gustavo Maria de Matos Vinagre", "pos": "ALA", "dob": "2012-12-15", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 6, "team": "Évora", "group": "B", "name": "Rafael Figueiras Cristo", "pos": "ALA", "dob": "2013-10-04", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 7, "team": "Évora", "group": "B", "name": "António Pedro Nunes Teixeira Galvão", "pos": "ALA/FIXO", "dob": "2012-07-04", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 8, "team": "Évora", "group": "B", "name": "Guilherme Caeiro Araújo", "pos": "PIVOT", "dob": "2012-06-12", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 9, "team": "Évora", "group": "B", "name": "António Maria Amaral de Carvalho Sim-Sim", "pos": "ALA/PIVOT", "dob": "2013-03-06", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 10, "team": "Évora", "group": "B", "name": "Gustavo Miguel Parreira Bernardo", "pos": "ALA/FIXO", "dob": "2012-12-27", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 11, "team": "Évora", "group": "B", "name": "Leonardo Miguel Carriço Pistola", "pos": "ALA/PIVOT", "dob": "2012-04-03", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 12, "team": "Évora", "group": "B", "name": "Lourenço Serra Calquinhas", "pos": "GUARDA-REDES", "dob": "2012-11-15", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 1, "team": "Guarda", "group": "C", "name": "Rafael Vicente", "pos": "GUARDA-REDES", "dob": "2012-04-07", "year": null, "month": null, "quarter": "", "ref": 2}, {"num": 2, "team": "Guarda", "group": "C", "name": "Diogo Mendonça", "pos": "FIXO", "dob": "2012-01-24", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 3, "team": "Guarda", "group": "C", "name": "Miguel Silva", "pos": "ALA", "dob": "2013-02-25", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 4, "team": "Guarda", "group": "C", "name": "Francisco Teixeira", "pos": "ALA", "dob": "2012-09-22", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 5, "team": "Guarda", "group": "C", "name": "Rafael Sá", "pos": "PIVOT", "dob": "2012-08-21", "year": null, "month": null, "quarter": "", "ref": 3}, {"num": 6, "team": "Guarda", "group": "C", "name": "Rodrigo Silva", "pos": "ALA", "dob": "2012-02-14", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 7, "team": "Guarda", "group": "C", "name": "Afonso Ramos", "pos": "FIXO", "dob": "2013-04-07", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 8, "team": "Guarda", "group": "C", "name": "Dinis Andrade", "pos": "PIVOT", "dob": "2012-03-28", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 9, "team": "Guarda", "group": "C", "name": "Vicente Guerra", "pos": "FIXO/ALA", "dob": "2013-04-13", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 10, "team": "Guarda", "group": "C", "name": "Guilherme Lopes", "pos": "ALA", "dob": "2012-12-20", "year": null, "month": null, "quarter": "", "ref": 3}, {"num": 11, "team": "Guarda", "group": "C", "name": "Simão Lopes", "pos": "FIXO/PIVOT", "dob": "2012-05-05", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 12, "team": "Guarda", "group": "C", "name": "Salvador Ferreira", "pos": "GUARDA-REDES", "dob": "2012-04-28", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 1, "team": "Horta", "group": "C", "name": "Samuel Diniz Andrade Sousa", "pos": "GUARDA-REDES", "dob": "2013-05-08", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 2, "team": "Horta", "group": "C", "name": "Alejandro Mestre Serpa", "pos": "FIXO", "dob": "2013-12-06", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 3, "team": "Horta", "group": "C", "name": "Lucas Ezequiel Ramos Mendonça", "pos": "FIXO", "dob": "2012-08-14", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 4, "team": "Horta", "group": "C", "name": "Élio Gabriel Reis Hipólito Madeira", "pos": "ALA", "dob": "2014-12-25", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 5, "team": "Horta", "group": "C", "name": "Francisco Gomes Fontes", "pos": "ALA", "dob": "2013-11-01", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 6, "team": "Horta", "group": "C", "name": "Celso Henrique Dias Custódio", "pos": "ALA", "dob": "2012-05-09", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 7, "team": "Horta", "group": "C", "name": "Olavo Brum Amaral", "pos": "ALA", "dob": "2012-03-03", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 8, "team": "Horta", "group": "C", "name": "Marino de Sousa Cabral", "pos": "FIXO", "dob": "2013-08-24", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 9, "team": "Horta", "group": "C", "name": "Afonso Cabral Botelho", "pos": "PIVOT", "dob": "2012-09-25", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 10, "team": "Horta", "group": "C", "name": "Sergio Machado Azevedo", "pos": "ALA", "dob": "2012-03-31", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 11, "team": "Horta", "group": "C", "name": "Lucas Branco Cordeiro", "pos": "UNIVERSAL", "dob": "2012-08-20", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 12, "team": "Horta", "group": "C", "name": "Lourenço Cabral Botelho", "pos": "GUARDA-REDES", "dob": "2013-07-31", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 1, "team": "Leiria", "group": "A", "name": "Diego Jesus Oliveira", "pos": "GUARDA-REDES", "dob": "2013-07-08", "year": null, "month": null, "quarter": "", "ref": 3}, {"num": 2, "team": "Leiria", "group": "A", "name": "Afonso Veiga Diogo", "pos": "UNIVERSAL", "dob": "2012-01-24", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 3, "team": "Leiria", "group": "A", "name": "Guilherme Lopes Monteiro", "pos": "UNIVERSAL", "dob": "2012-04-22", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 4, "team": "Leiria", "group": "A", "name": "Tomás Lourenço Carrasqueira", "pos": "UNIVERSAL", "dob": "2012-11-10", "year": null, "month": null, "quarter": "", "ref": 3}, {"num": 5, "team": "Leiria", "group": "A", "name": "Joaquim Funcheira Higino", "pos": "UNIVERSAL", "dob": "2012-08-03", "year": null, "month": null, "quarter": "", "ref": 3}, {"num": 6, "team": "Leiria", "group": "A", "name": "Ricardo Matias Fernandes da Mota", "pos": "UNIVERSAL", "dob": "2012-12-10", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 7, "team": "Leiria", "group": "A", "name": "Martim Carreira", "pos": "UNIVERSAL", "dob": "2012-05-22", "year": null, "month": null, "quarter": "", "ref": 3}, {"num": 8, "team": "Leiria", "group": "A", "name": "Eduardo Grynchuk", "pos": "UNIVERSAL", "dob": "2013-06-15", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 9, "team": "Leiria", "group": "A", "name": "Martim Manuel Henriques Baptista", "pos": "UNIVERSAL", "dob": "2012-01-15", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 10, "team": "Leiria", "group": "A", "name": "Rodrigo Miguel Figueiredo Cardoso", "pos": "UNIVERSAL", "dob": "2012-02-12", "year": null, "month": null, "quarter": "", "ref": 2}, {"num": 11, "team": "Leiria", "group": "A", "name": "Marcos Vieira Tomás", "pos": "UNIVERSAL", "dob": "2012-09-13", "year": null, "month": null, "quarter": "", "ref": 2}, {"num": 12, "team": "Leiria", "group": "A", "name": "Manuel Tereso Vicente", "pos": "GUARDA-REDES", "dob": "2012-01-23", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 1, "team": "Lisboa", "group": "A", "name": "Rodrigo Miguel Grais Alves", "pos": "GUARDA-REDES", "dob": "2012-02-19", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 2, "team": "Lisboa", "group": "A", "name": "Guilherme José dos Santos Castro", "pos": "ALA", "dob": "2012-01-05", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 3, "team": "Lisboa", "group": "A", "name": "Santiago Passinhas Marçal", "pos": "FIXO", "dob": "2012-01-02", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 4, "team": "Lisboa", "group": "A", "name": "Afonso Marçal Antunes", "pos": "FIXO", "dob": "2012-03-11", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 5, "team": "Lisboa", "group": "A", "name": "Martim Rodrigues dos Santos", "pos": "ALA", "dob": "2012-02-14", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 6, "team": "Lisboa", "group": "A", "name": "Guilherme da Costa Mendes", "pos": "PIVOT", "dob": "2012-02-23", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 7, "team": "Lisboa", "group": "A", "name": "Santiago Macedo Pinto Andrade", "pos": "PIVOT", "dob": "2012-01-09", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 8, "team": "Lisboa", "group": "A", "name": "Thiago Henrique Sousa da Silva", "pos": "PIVOT", "dob": "2012-06-14", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 9, "team": "Lisboa", "group": "A", "name": "Vasco Santos Silva Rodrigues", "pos": "ALA", "dob": "2012-02-20", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 10, "team": "Lisboa", "group": "A", "name": "Francisco Faria Chumbo", "pos": "FIXO", "dob": "2012-01-17", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 11, "team": "Lisboa", "group": "A", "name": "Duarte Lobo Pimentel Silva Gomes", "pos": "ALA", "dob": "2012-03-30", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 12, "team": "Lisboa", "group": "A", "name": "Salvatore Epifânio Farruggio Maldonado", "pos": "GUARDA-REDES", "dob": "2012-08-01", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 1, "team": "Madeira", "group": "B", "name": "Gustavo Vasconcelos Lopes", "pos": "GUARDA-REDES", "dob": "2012-11-02", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 2, "team": "Madeira", "group": "B", "name": "Guilherme de Vasconcelos Drumond", "pos": "ALA", "dob": "2012-04-26", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 3, "team": "Madeira", "group": "B", "name": "João Lourenço Ferreira Marques", "pos": "ALA", "dob": "2012-12-28", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 4, "team": "Madeira", "group": "B", "name": "Luís Pedro Soares Pereira", "pos": "FIXO/ALA", "dob": "2013-06-20", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 5, "team": "Madeira", "group": "B", "name": "Matias Silva Neto", "pos": "ALA", "dob": "2013-04-30", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 6, "team": "Madeira", "group": "B", "name": "Rafael Vicente de Jesus", "pos": "FIXO", "dob": "2013-10-31", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 7, "team": "Madeira", "group": "B", "name": "Rodrigo Menezes Silva", "pos": "UNIVERSAL", "dob": "2012-06-05", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 8, "team": "Madeira", "group": "B", "name": "Rodrigo Miguel Freitas Nóbrega", "pos": "ALA", "dob": "2012-11-01", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 9, "team": "Madeira", "group": "B", "name": "Santiago Gonçalves Cardoso", "pos": "FIXO", "dob": "2012-06-25", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 10, "team": "Madeira", "group": "B", "name": "Tiago Miguel Gonçalves Piçarra", "pos": "ALA", "dob": "2012-03-17", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 11, "team": "Madeira", "group": "B", "name": "Tomás Daniel Oliveira Gonçalves", "pos": "ALA", "dob": "2012-06-07", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 12, "team": "Madeira", "group": "B", "name": "Luís Carlos Machado Calçada", "pos": "GUARDA-REDES", "dob": "2013-07-17", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 1, "team": "Ponta Delgada", "group": "C", "name": "Santiago Sousa Raposo", "pos": "GUARDA-REDES", "dob": "2013-07-03", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 2, "team": "Ponta Delgada", "group": "C", "name": "João Lucas da Silva Câmara", "pos": "ALA", "dob": "2014-04-16", "year": null, "month": null, "quarter": "", "ref": 3}, {"num": 3, "team": "Ponta Delgada", "group": "C", "name": "Afonso Amaral Ferreira", "pos": "ALA", "dob": "2013-10-04", "year": null, "month": null, "quarter": "", "ref": 2}, {"num": 4, "team": "Ponta Delgada", "group": "C", "name": "Martim Moniz Maia", "pos": "PIVOT", "dob": "2013-05-09", "year": null, "month": null, "quarter": "", "ref": 3}, {"num": 5, "team": "Ponta Delgada", "group": "C", "name": "Francisco Eleutério Teves", "pos": "FIXO", "dob": "2013-04-23", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 6, "team": "Ponta Delgada", "group": "C", "name": "Tomás Medeiros Cabral", "pos": "FIXO", "dob": "2012-09-06", "year": null, "month": null, "quarter": "", "ref": 1}, {"num": 7, "team": "Ponta Delgada", "group": "C", "name": "Tomás Belchior Raposo", "pos": "ALA", "dob": "2013-02-28", "year": null, "month": null, "quarter": "", "ref": 2}, {"num": 8, "team": "Ponta Delgada", "group": "C", "name": "Gonçalo Martins Rocha", "pos": "PIVOT", "dob": "2013-10-10", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 9, "team": "Ponta Delgada", "group": "C", "name": "Martim Barreto Menezes", "pos": "PIVOT", "dob": "2012-01-06", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 10, "team": "Ponta Delgada", "group": "C", "name": "Matias Medeiros Furtado", "pos": "FIXO", "dob": "2012-03-13", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 11, "team": "Ponta Delgada", "group": "C", "name": "Isaac Pereira Carvalho", "pos": "ALA", "dob": "2012-09-27", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 12, "team": "Ponta Delgada", "group": "C", "name": "Joel Armando Pacheco Almeida", "pos": "GUARDA-REDES", "dob": "2013-02-02", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 1, "team": "Portalegre", "group": "C", "name": "Martim Lopes Louro", "pos": "GUARDA-REDES", "dob": "2012-01-29", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 2, "team": "Portalegre", "group": "C", "name": "Santiago Alexandre Candeias Fonseca", "pos": "PIVOT", "dob": "2012-12-29", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 3, "team": "Portalegre", "group": "C", "name": "José Pedro Neto Florindo", "pos": "ALA", "dob": "2012-04-04", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 4, "team": "Portalegre", "group": "C", "name": "Afonso Paixão Militão", "pos": "UNIVERSAL", "dob": "2013-06-24", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 5, "team": "Portalegre", "group": "C", "name": "Salvador Alexandre Lopes Teles", "pos": "ALA", "dob": "2012-01-29", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 6, "team": "Portalegre", "group": "C", "name": "Rafael Filipe Lima Serralheiro", "pos": "UNIVERSAL", "dob": "2013-01-12", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 7, "team": "Portalegre", "group": "C", "name": "Ruben Alexandre Rodrigues Charraz", "pos": "FIXO/ALA", "dob": "2012-09-06", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 8, "team": "Portalegre", "group": "C", "name": "Tomas Alexandre Gil Rainho", "pos": "PIVOT", "dob": "2012-08-18", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 9, "team": "Portalegre", "group": "C", "name": "Isaac Alexandre Candeias Fonseca", "pos": "FIXO/ALA", "dob": "2012-12-29", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 10, "team": "Portalegre", "group": "C", "name": "Miguel Faria Cachapa", "pos": "PIVOT", "dob": "2012-05-31", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 11, "team": "Portalegre", "group": "C", "name": "Rafael Borba Freitas", "pos": "ALA/FIXO", "dob": "2012-02-06", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 12, "team": "Portalegre", "group": "C", "name": "Diogo Estrada Miguel", "pos": "GUARDA-REDES", "dob": "2012-08-05", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 1, "team": "Porto", "group": "A", "name": "Afonso Monteiro Serrão", "pos": "ALA", "dob": "2012-02-07", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 2, "team": "Porto", "group": "A", "name": "Guilherme Costa Santos", "pos": "ALA", "dob": "2012-06-02", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 3, "team": "Porto", "group": "A", "name": "Gustavo Santos Maganinho", "pos": "GUARDA-REDES", "dob": "2012-04-11", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 4, "team": "Porto", "group": "A", "name": "Miguel Alves Patrício", "pos": "FIXO", "dob": "2012-03-23", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 5, "team": "Porto", "group": "A", "name": "Miguel Canelhas Araújo", "pos": "ALA", "dob": "2013-04-04", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 6, "team": "Porto", "group": "A", "name": "José Guilherme Mota Travassos", "pos": "ALA", "dob": "2012-04-04", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 7, "team": "Porto", "group": "A", "name": "Afonso Santos Correia", "pos": "ALA/PIVÔ", "dob": "2012-05-09", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 8, "team": "Porto", "group": "A", "name": "Carlos Alberto Sousa Correia", "pos": "ALA", "dob": "2012-07-22", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 9, "team": "Porto", "group": "A", "name": "Rodrigo Correia Lixa", "pos": "FIXO/ALA", "dob": "2012-02-09", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 10, "team": "Porto", "group": "A", "name": "Telmo Almeida Silva", "pos": "GUARDA-REDES", "dob": "2012-06-19", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 11, "team": "Porto", "group": "A", "name": "Tomas Rocha Azevedo", "pos": "PIVÔ", "dob": "2012-04-10", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 12, "team": "Porto", "group": "A", "name": "Yuri Alexandre Torres Rocha", "pos": "ALA", "dob": "2012-01-26", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 1, "team": "Santarém", "group": "B", "name": "Guilherme Filipe Marques Brás", "pos": "GUARDA-REDES", "dob": "2012-11-22", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 2, "team": "Santarém", "group": "B", "name": "Manuel Cocharro Batista", "pos": "ALA", "dob": "2012-08-10", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 3, "team": "Santarém", "group": "B", "name": "Vasco Bernardino Nunes", "pos": "PIVOT/FIXO", "dob": "2012-02-27", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 4, "team": "Santarém", "group": "B", "name": "Dinis Ferreira Assunção", "pos": "FIXO", "dob": "2012-09-27", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 5, "team": "Santarém", "group": "B", "name": "Afonso Jesus Teixeira da Silva", "pos": "PIVOT", "dob": "2012-03-29", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 6, "team": "Santarém", "group": "B", "name": "Martim Manuel Gomes Simões", "pos": "UNIVERSAL", "dob": "2012-06-04", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 7, "team": "Santarém", "group": "B", "name": "Wilson Rodrigues Martinho", "pos": "ALA/PIVOT", "dob": "2012-03-03", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 8, "team": "Santarém", "group": "B", "name": "Rafael David Duarte Vieira", "pos": "PIVOT/ALA", "dob": "2012-05-09", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 9, "team": "Santarém", "group": "B", "name": "Lucas Duarte da Costa", "pos": "ALA", "dob": "2012-07-22", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 10, "team": "Santarém", "group": "B", "name": "Simão da Silva Neves", "pos": "UNIVERSAL", "dob": "2013-02-07", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 11, "team": "Santarém", "group": "B", "name": "António Manuel Valente Cordeiro Martins Ribeiro", "pos": "ALA", "dob": "2012-05-10", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 12, "team": "Santarém", "group": "B", "name": "Martim Guita Marujo", "pos": "GUARDA-REDES", "dob": "2012-02-07", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 1, "team": "Setúbal", "group": "A", "name": "João Miguel Rosado Canarim", "pos": "GUARDA-REDES", "dob": "2012-07-10", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 2, "team": "Setúbal", "group": "A", "name": "Henrique Poejo de Carvalho Yankov", "pos": "FIXO", "dob": "2012-08-05", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 3, "team": "Setúbal", "group": "A", "name": "Lourenço Ferreira Paulino", "pos": "ALA", "dob": "2012-07-17", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 4, "team": "Setúbal", "group": "A", "name": "João Pedro Coxo Marques", "pos": "FIXO/ALA", "dob": "2012-06-12", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 5, "team": "Setúbal", "group": "A", "name": "Rui Paulo Vasconcelos Vieira Dias", "pos": "PIVOT", "dob": "2012-12-24", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 6, "team": "Setúbal", "group": "A", "name": "Miguel de Assunção Ribeiro", "pos": "ALA", "dob": "2012-08-07", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 7, "team": "Setúbal", "group": "A", "name": "Gabriel Alves Costa", "pos": "ALA", "dob": "2012-03-15", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 8, "team": "Setúbal", "group": "A", "name": "Marco Hnativ", "pos": "ALA/PIVOT", "dob": "2013-01-07", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 9, "team": "Setúbal", "group": "A", "name": "Pedro Gollwitzer Seabra", "pos": "PIVOT", "dob": "2012-01-13", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 10, "team": "Setúbal", "group": "A", "name": "Tiago Filipe Carapeto Baião", "pos": "ALA", "dob": "2012-09-21", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 11, "team": "Setúbal", "group": "A", "name": "Dinis Silva Santana", "pos": "ALA", "dob": "2012-07-19", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 12, "team": "Setúbal", "group": "A", "name": "André Durand Duarte Pato Eiras", "pos": "GUARDA-REDES", "dob": "2012-04-20", "year": null, "month": null, "quarter": "", "ref": 2}, {"num": 1, "team": "Viana do Castelo", "group": "C", "name": "João Pedro Colmeiro Ferreira", "pos": "GUARDA-REDES", "dob": "2012-03-24", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 2, "team": "Viana do Castelo", "group": "C", "name": "Guilherme Manuel Silva Gonçalves", "pos": "FIXO/ALA", "dob": "2013-06-28", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 3, "team": "Viana do Castelo", "group": "C", "name": "Tomás Domingues Nascimento", "pos": "ALA/PIVOT", "dob": "2013-12-08", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 4, "team": "Viana do Castelo", "group": "C", "name": "Duarte Miguel Da Costa Pereira", "pos": "FIXO/ALA", "dob": "2012-12-27", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 5, "team": "Viana do Castelo", "group": "C", "name": "Matias Soares Amorim", "pos": "FIXO/ALA", "dob": "2012-06-29", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 6, "team": "Viana do Castelo", "group": "C", "name": "Sebastião Domingues Rodrigues", "pos": "FIXO/ALA", "dob": "2013-01-08", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 7, "team": "Viana do Castelo", "group": "C", "name": "Kevin Luis Tavares Godinho", "pos": "UNIVERSAL", "dob": "2012-08-18", "year": null, "month": null, "quarter": "", "ref": 3}, {"num": 8, "team": "Viana do Castelo", "group": "C", "name": "José Pedro da Costa Maia Mota", "pos": "ALA/PIVOT", "dob": "2013-04-24", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 9, "team": "Viana do Castelo", "group": "C", "name": "Enzo Soares", "pos": "ALA/PIVOT", "dob": "2013-05-25", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 10, "team": "Viana do Castelo", "group": "C", "name": "Rodrigo Cerdeira Patusco", "pos": "UNIVERSAL", "dob": "2012-01-16", "year": null, "month": null, "quarter": "", "ref": 3}, {"num": 11, "team": "Viana do Castelo", "group": "C", "name": "Luis António Baptista Rodrigues", "pos": "PIVOT", "dob": "2012-09-09", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 12, "team": "Viana do Castelo", "group": "C", "name": "Hildeberto Pereira Duarte", "pos": "GUARDA-REDES", "dob": "2013-07-22", "year": null, "month": null, "quarter": "", "ref": 3}, {"num": 1, "team": "Vila Real", "group": "C", "name": "André Guerra Mesquita", "pos": "GUARDA-REDES", "dob": "2013-10-09", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 2, "team": "Vila Real", "group": "C", "name": "Leandro Teixeira Marcelino", "pos": "FIXO", "dob": "2012-09-11", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 3, "team": "Vila Real", "group": "C", "name": "Santiago Sousa Teixeira", "pos": "ALA", "dob": "2012-12-26", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 4, "team": "Vila Real", "group": "C", "name": "Eduardo Miguel Alves Coelho", "pos": "ALA", "dob": "2012-11-05", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 5, "team": "Vila Real", "group": "C", "name": "Martim Manuel Santos Sampaio", "pos": "PIVO", "dob": "2012-04-06", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 6, "team": "Vila Real", "group": "C", "name": "Fábio Lucas Gonçalves Fontes", "pos": "ALA", "dob": "2012-10-25", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 7, "team": "Vila Real", "group": "C", "name": "Tomas Martins Henriques de Sousa", "pos": "FIXO", "dob": "2012-10-17", "year": null, "month": null, "quarter": "", "ref": 2}, {"num": 8, "team": "Vila Real", "group": "C", "name": "Pedro Sacoto Tavares", "pos": "ALA", "dob": "2012-07-08", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 9, "team": "Vila Real", "group": "C", "name": "Santiago Dinis Teixeira", "pos": "ALA", "dob": "2013-01-14", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 10, "team": "Vila Real", "group": "C", "name": "Martim da Silva Sanches", "pos": "PIVO", "dob": "2012-07-04", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 11, "team": "Vila Real", "group": "C", "name": "Nuno Miguel Polónio Calvão", "pos": "ALA", "dob": "2012-03-17", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 12, "team": "Vila Real", "group": "C", "name": "Martim António Mendes Costa", "pos": "GUARDA-REDES", "dob": "2012-10-11", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 1, "team": "Viseu", "group": "B", "name": "João Eduardo Ventura Bernardo", "pos": "GUARDA-REDES", "dob": "2013-09-09", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 2, "team": "Viseu", "group": "B", "name": "Gustavo Borges Sampaio", "pos": "ALA", "dob": "2013-01-06", "year": null, "month": null, "quarter": "", "ref": 3}, {"num": 3, "team": "Viseu", "group": "B", "name": "José Filipe Guterres Patrício", "pos": "FIXO/ALA", "dob": "2012-09-09", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 4, "team": "Viseu", "group": "B", "name": "Vicente Costa Pereira", "pos": "FIXO", "dob": "2012-08-01", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 5, "team": "Viseu", "group": "B", "name": "Rodrigo Alexandre Santos Almeida", "pos": "FIXO", "dob": "2013-03-30", "year": null, "month": null, "quarter": "", "ref": 3}, {"num": 6, "team": "Viseu", "group": "B", "name": "Gustavo Leitão Rodrigues", "pos": "ALA/PIVÔ", "dob": "2012-01-13", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 7, "team": "Viseu", "group": "B", "name": "Vasco Cardoso Rodrigues", "pos": "UNIVERSAL", "dob": "2012-04-04", "year": null, "month": null, "quarter": "", "ref": 3}, {"num": 8, "team": "Viseu", "group": "B", "name": "Lucas Rafael Monteiro Santana", "pos": "ALA/PIVÔ", "dob": "2012-01-12", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 9, "team": "Viseu", "group": "B", "name": "Gabriel Sousa Feição", "pos": "UNIVERSAL", "dob": "2012-04-24", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 10, "team": "Viseu", "group": "B", "name": "Eduardo Teles da Silva", "pos": "FIXO/ALA", "dob": "2012-08-30", "year": null, "month": null, "quarter": "", "ref": 3}, {"num": 11, "team": "Viseu", "group": "B", "name": "Lucas Rodrigues Castro", "pos": "PIVOT", "dob": "2013-03-28", "year": null, "month": null, "quarter": "", "ref": null}, {"num": 12, "team": "Viseu", "group": "B", "name": "Pedro Filipe Cardoso", "pos": "GUARDA-REDES", "dob": "2012-04-03", "year": null, "month": null, "quarter": "", "ref": null}];
+
     const FIELD_DIMS = [
-      { key: "fisicos", label: "Físicos", items: ["Aceleração/Força", "Coordenação/Lateralidade"] },
-      { key: "taticos", label: "Táticos", items: ["Leitura de jogo/Continuidade de ações", "Domínio do espaço"] },
-      { key: "tecnicos", label: "Técnicos", items: ["1x1 Ofensivo", "Finalização", "1x1 Defensivo"] },
-      { key: "psicologicos", label: "Psicológicos", items: ["Foco", "Competitividade"] }
+      { key: "fisicos", label: "Físicos", totalLabel: "Total Físico", items: ["Aceleração/Força", "Coordenação/Lateralidade"] },
+      { key: "taticos", label: "Fundamentos Táticos", totalLabel: "Total Tático", items: ["Leitura de jogo/Continuidade de ações", "Domínio do espaço"] },
+      { key: "tecnicos", label: "Fundamentos Técnicos", totalLabel: "Total Técnico", items: ["1x1 Ofensivo", "Finalização", "1x1 Defensivo"] },
+      { key: "psicologicos", label: "Psicológicos", totalLabel: "Total Psicológico", items: ["Foco", "Competitividade"] }
     ];
     const GK_DIMS = [
-      { key: "fisicos", label: "Físicos", items: ["Aceleração/Força", "Coordenação/Lateralidade"] },
-      { key: "taticos", label: "Táticos", items: ["Reposição com o pé", "Reposição com a mão", "Leitura de jogo", "Organiza a equipa (Comunicação)"] },
-      { key: "tecnicos", label: "Técnicos", items: ["Defesa membros inferiores", "Defesa membros superiores", "Defesa 6m (ocupa espaço)"] },
-      { key: "psicologicos", label: "Psicológicos", items: ["Foco", "Competitividade"] }
+      { key: "fisicos", label: "Físicos", totalLabel: "Total Físico", items: ["Aceleração/Força", "Coordenação/Lateralidade"] },
+      { key: "taticos", label: "Fundamentos Táticos", totalLabel: "Total Tático", items: ["Reposição com o pé", "Reposição com a mão", "Leitura de jogo", "Organiza a equipa (Comunicação)"] },
+      { key: "tecnicos", label: "Fundamentos Técnicos", totalLabel: "Total Técnico", items: ["Defesa membros inferiores", "Defesa membros superiores", "Defesa 6m (ocupa espaço)"] },
+      { key: "psicologicos", label: "Psicológicos", totalLabel: "Total Psicológico", items: ["Foco", "Competitividade"] }
     ];
-    const STORAGE_KEY = "futsal_sub15_mobile_v1";
+
+    const STORAGE_KEY = "futsal_sub15_interassoc_pt_v1";
 
     function defaultState() {
       return {
-        screen: "eval",
-        obsId: 1,
-        observers: [1,2,3,4,5].map(id => ({ id, name: `Observador ${id}` })),
-        group: "ALL",
-        team: "Guarda",
-        athleteIdx: 0,
+        activeTab: 1,
+        observers: [1, 2, 3, 4, 5].map(id => ({
+          id, name: `Observador ${id}`, selectedGroup: "ALL", selectedTeam: "Guarda", selectedAthleteIdx: 0
+        })),
         evaluations: {},
-        finalGroup: "ALL",
+        finalFilterGroup: "ALL",
+        finalFilterTeam: "ALL",
         finalSearch: ""
       };
     }
 
+    function athleteKey(a) { return `${a.team}__${a.num}`; }
+    function isGK(a) { return (a.pos || "").toUpperCase().includes("GUARDA"); }
+    function getDims(a) { return isGK(a) ? GK_DIMS : FIELD_DIMS; }
+
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        return raw ? { ...defaultState(), ...JSON.parse(raw) } : defaultState();
-      } catch { return defaultState(); }
+        if (!raw) return defaultState();
+        const parsed = JSON.parse(raw);
+        return { ...defaultState(), ...parsed };
+      } catch {
+        return defaultState();
+      }
     }
 
     let state = loadState();
     let toastTimer = null;
 
-    function saveState() {
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
-    }
     function showToast(msg) {
       const el = document.getElementById("toast");
-      el.textContent = msg; el.classList.add("show");
+      el.textContent = msg;
+      el.classList.add("show");
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.remove("show"), 1800);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2000);
     }
-    function escapeHtml(s) { return String(s || "").replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m])); }
-    function athleteKey(a) { return `${a.team}__${a.num}`; }
-    function isGK(a) { return (a.pos || "").toUpperCase().includes("GUARDA"); }
-    function getDims(a) { return isGK(a) ? GK_DIMS : FIELD_DIMS; }
 
-    function getTeams() {
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) { console.error(e); }
+      updateBadges();
+    }
+
+    function getTeams(groupFilter = "ALL") {
       const map = new Map();
       ATHLETES.forEach(a => {
-        if (state.group !== "ALL" && a.group !== state.group) return;
+        if (groupFilter !== "ALL" && a.group !== groupFilter) return;
         if (!map.has(a.team)) map.set(a.team, { team: a.team, group: a.group, count: 0 });
-        map.get(a.team).count++;
+        map.get(a.team).count += 1;
       });
-      return Array.from(map.values()).sort((a,b) => a.group.localeCompare(b.group) || a.team.localeCompare(b.team, "pt"));
+      return Array.from(map.values()).sort((a, b) => a.group.localeCompare(b.group) || a.team.localeCompare(b.team, "pt"));
     }
 
-    function computeMetrics(a, ev) {
-      if (!ev || !ev.scores) return { avg: null, filled: 0, total: getDims(a).reduce((s,d)=>s+d.items.length,0), dims: {} };
+    function computePlayerMetrics(a, ev) {
+      if (!ev || !ev.scores) return { avg: null, filled: 0, totalItems: 0, dimAvgs: {} };
       const dims = getDims(a);
-      let sum = 0, cnt = 0;
+      let sumAll = 0, countAll = 0;
       const dimAvgs = {};
       dims.forEach(d => {
         let s = 0, c = 0;
-        d.items.forEach(it => {
-          const v = ev.scores[it];
-          if (typeof v === "number") { s += v; c++; sum += v; cnt++; }
+        d.items.forEach(item => {
+          const v = ev.scores[item];
+          if (typeof v === "number" && v >= 1 && v <= 7) { s += v; c += 1; sumAll += v; countAll += 1; }
         });
-        dimAvgs[d.key] = c ? +(s/c).toFixed(2) : null;
+        dimAvgs[d.key] = c ? +(s / c).toFixed(2) : null;
       });
-      return { avg: cnt ? +(sum/cnt).toFixed(2) : null, filled: cnt, total: dims.reduce((s,d)=>s+d.items.length,0), dims: dimAvgs };
+      const totalItems = dims.reduce((acc, d) => acc + d.items.length, 0);
+      return { avg: countAll ? +(sumAll / countAll).toFixed(2) : null, filled: countAll, totalItems, dimAvgs };
     }
 
-    function setScreen(sc) {
-      state.screen = sc; saveState();
-      document.getElementById("bnavEval").classList.toggle("active", sc === "eval");
-      document.getElementById("bnavFinal").classList.toggle("active", sc === "final");
-      document.getElementById("bnavTools").classList.toggle("active", sc === "tools");
-      render();
+    function updateBadges() {
+      const obsTabsEl = document.getElementById("observerTabs");
+      obsTabsEl.innerHTML = "";
+      state.observers.forEach(obs => {
+        const count = ATHLETES.filter(a => {
+          const ev = state.evaluations[`${obs.id}::${athleteKey(a)}`];
+          return ev && Object.values(ev.scores || {}).some(v => typeof v === "number");
+        }).length;
+        const li = document.createElement("li");
+        const btn = document.createElement("button");
+        btn.className = `nav-btn ${state.activeTab === obs.id ? "active" : ""}`;
+        btn.onclick = () => selectTab(obs.id);
+        btn.innerHTML = `<span>${escapeHtml(obs.name)}</span><span class="nav-badge">${count}</span>`;
+        li.appendChild(btn);
+        obsTabsEl.appendChild(li);
+      });
+      const finalBtn = document.getElementById("tabFinal");
+      finalBtn.className = `nav-btn final-tab ${state.activeTab === "final" ? "active" : ""}`;
+      const anyEvaluated = ATHLETES.filter(a =>
+        [1,2,3,4,5].some(id => {
+          const ev = state.evaluations[`${id}::${athleteKey(a)}`];
+          return ev && Object.values(ev.scores || {}).some(v => typeof v === "number");
+        })
+      ).length;
+      document.getElementById("badgeFinal").textContent = anyEvaluated;
     }
 
-    function render() {
-      if (state.screen === "eval") renderEval();
-      else if (state.screen === "final") renderFinal();
-      else renderTools();
-    }
+    function selectTab(tab) { state.activeTab = tab; saveState(); render(); document.getElementById("sidebar").classList.remove("open"); }
+    function toggleSidebar() { document.getElementById("sidebar").classList.toggle("open"); }
+    function escapeHtml(str) { return String(str || "").replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m])); }
+    function render() { updateBadges(); if (state.activeTab === "final") renderFinalTab(); else renderObserverTab(state.activeTab); }
 
-    function renderEval() {
-      const teams = getTeams();
-      if (!teams.some(t => t.team === state.team)) { state.team = teams[0]?.team || "Guarda"; state.athleteIdx = 0; }
-      const players = ATHLETES.filter(a => a.team === state.team);
-      if (state.athleteIdx >= players.length) state.athleteIdx = 0;
-      const cur = players[state.athleteIdx];
-      const evKey = `${state.obsId}::${athleteKey(cur)}`;
+    function renderObserverTab(obsId) {
+      const obs = state.observers.find(o => o.id === obsId);
+      document.getElementById("topbarTitle").textContent = obs.name;
+      document.getElementById("topbarSub").textContent = "Espaço independente de avaliação · Selecione uma equipa para filtrar os jogadores";
+      document.getElementById("topbarActions").innerHTML = `<button class="btn btn-accent" onclick="selectTab('final')">Ver Médias Finais</button>`;
+
+      const teams = getTeams(obs.selectedGroup);
+      if (!teams.some(t => t.team === obs.selectedTeam)) { obs.selectedTeam = teams.length ? teams[0].team : "Guarda"; obs.selectedAthleteIdx = 0; }
+      const teamPlayers = ATHLETES.filter(a => a.team === obs.selectedTeam);
+      if (obs.selectedAthleteIdx >= teamPlayers.length) obs.selectedAthleteIdx = 0;
+      const currentAthlete = teamPlayers[obs.selectedAthleteIdx];
+      const evKey = `${obs.id}::${athleteKey(currentAthlete)}`;
       const ev = state.evaluations[evKey] || { scores: {}, level: "", notes: "" };
-      const m = computeMetrics(cur, ev);
-      const dims = getDims(cur);
-      const obs = state.observers.find(o => o.id === state.obsId);
+      const metrics = computePlayerMetrics(currentAthlete, ev);
+      const dims = getDims(currentAthlete);
 
-      document.getElementById("headerSub").textContent = `${obs.name} · ${cur.team} (Grupo ${cur.group})`;
-      document.getElementById("viewRoot").innerHTML = `
+      document.getElementById("appContent").innerHTML = `
         <div class="card">
-          <div class="obs-strip">
-            ${state.observers.map(o => `<button class="obs-pill ${o.id===state.obsId?"active":""}" onclick="state.obsId=${o.id};saveState();render();">${escapeHtml(o.name)}</button>`).join("")}
+          <div class="observer-rename-row">
+            <label for="obsNameInput">Nome do observador:</label>
+            <input id="obsNameInput" value="${escapeHtml(obs.name)}" onchange="renameObserver(${obs.id}, this.value)" />
+            <span class="topbar-sub">Equipa selecionada: <strong>${escapeHtml(obs.selectedTeam)}</strong> (${teamPlayers.length} jogadores)</span>
           </div>
-          <div class="group-row">
-            ${["ALL","A","B","C"].map(g => `<button class="chip ${state.group===g?"active":""}" onclick="state.group='${g}';state.athleteIdx=0;saveState();render();">${g==="ALL"?"Todos":"Grupo "+g}</button>`).join("")}
+          <div class="group-filters">
+            ${["ALL", "A", "B", "C"].map(g => `
+              <button class="chip ${obs.selectedGroup === g ? "active" : ""}" onclick="setGroup(${obs.id}, '${g}')">
+                ${g === "ALL" ? "Todos os Grupos (22)" : `Grupo ${g}`}
+              </button>
+            `).join("")}
           </div>
-          <div class="team-scroller">
-            ${teams.map(t => `<button class="team-card ${t.team===state.team?"active":""}" onclick="state.team='${escapeHtml(t.team)}';state.athleteIdx=0;saveState();render();"><div class="team-card-name"><span>${escapeHtml(t.team)}</span><span>${t.group}</span></div><div class="team-card-sub">${t.count} atletas</div></button>`).join("")}
-          </div>
-          <div style="margin-top:10px;">
-            <button class="player-picker-btn ${cur.ref ? "ref-"+cur.ref : ""}" onclick="openPlayerModal()">
-              <div>
-                <div style="font-size:14px;font-weight:800;">#${cur.num} ${escapeHtml(cur.name)}</div>
-                <div style="font-size:11.5px;opacity:0.85;">${escapeHtml(cur.pos)}${cur.ref ? " · Ref. Nível "+cur.ref : ""} · Toque para trocar</div>
-              </div>
-              <span style="font-weight:800;">${m.avg === null ? "—" : m.avg.toFixed(2)}</span>
-            </button>
-            <div class="ref-legend">
-              <span><i class="ref-dot" style="background:#fff;"></i>Sem ref.</span>
-              <span><i class="ref-dot" style="background:#bfdbfe;"></i>Nível 3</span>
-              <span><i class="ref-dot" style="background:#3b82f6;"></i>Nível 2</span>
-              <span><i class="ref-dot" style="background:#15803d;"></i>Nível 1</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="kpi-grid">
-          <div class="kpi-box"><div class="kpi-lbl">Média</div><div class="kpi-num">${m.avg===null?"—":m.avg.toFixed(2)}</div></div>
-          <div class="kpi-box"><div class="kpi-lbl">Critérios</div><div class="kpi-num">${m.filled}/${m.total}</div></div>
-          <div class="kpi-box"><div class="kpi-lbl">Grelha</div><div class="kpi-num" style="font-size:13px;">${isGK(cur)?"GR":"Campo"}</div></div>
-        </div>
-
-        ${dims.map(d => `
-          <div class="dim-card">
-            <div class="dim-head"><span>${d.label}</span><span style="color:var(--primary);">${m.dims[d.key]===null?"—":m.dims[d.key].toFixed(2)}</span></div>
-            ${d.items.map(it => {
-              const v = ev.scores ? ev.scores[it] : undefined;
+          <div class="team-grid">
+            ${teams.map(t => {
+              const evalCount = ATHLETES.filter(a => a.team === t.team && state.evaluations[`${obs.id}::${athleteKey(a)}`] && Object.values(state.evaluations[`${obs.id}::${athleteKey(a)}`].scores || {}).some(v => typeof v === "number")).length;
               return `
-                <div class="crit-item">
-                  <div class="crit-name">${escapeHtml(it)}</div>
-                  <div class="scale-row">
-                    ${[1,2,3,4,5,6,7].map(n => `<button class="scale-btn ${v===n?"active":""}" onclick="toggleScore('${escapeHtml(evKey)}','${escapeHtml(it)}',${n})">${n}</button>`).join("")}
-                  </div>
-                </div>
+                <button class="team-btn ${t.team === obs.selectedTeam ? "selected" : ""}" onclick="setTeam(${obs.id}, '${escapeHtml(t.team)}')">
+                  <div class="team-btn-top"><span>${escapeHtml(t.team)}</span><span class="group-tag">Grupo ${t.group}</span></div>
+                  <div class="team-btn-meta">${evalCount}/${t.count} avaliados</div>
+                </button>
               `;
             }).join("")}
           </div>
-        `).join("")}
-
-        <div class="card">
-          <label style="display:block;font-size:12px;font-weight:700;margin-bottom:4px;">Nota qualitativa</label>
-          <textarea rows="2" placeholder="Observações rápidas..." onchange="setNote('${escapeHtml(evKey)}', this.value)">${escapeHtml(ev.notes || "")}</textarea>
-          <div class="nav-actions" style="grid-template-columns: 1fr 1fr 1fr;">
-            <button class="btn btn-danger" onclick="clearEval('${escapeHtml(evKey)}')">Limpar</button>
-            <button class="btn btn-accent" onclick="saveEval('${escapeHtml(evKey)}')">Guardar</button>
-            <button class="btn btn-primary" onclick="nextPlayer(${players.length})">Próximo →</button>
+        </div>
+        <div class="workspace">
+          <div class="card">
+            <div style="font-weight:700;font-size:13.5px;margin-bottom:8px;">Jogadores — ${escapeHtml(obs.selectedTeam)}</div>
+            <div class="ref-legend">
+              <span class="ref-legend-item"><span class="ref-swatch s0"></span>Sem ref.</span>
+              <span class="ref-legend-item"><span class="ref-swatch s3"></span>Nível 3</span>
+              <span class="ref-legend-item"><span class="ref-swatch s2"></span>Nível 2</span>
+              <span class="ref-legend-item"><span class="ref-swatch s1"></span>Nível 1</span>
+            </div>
+            <div class="player-list">
+              ${teamPlayers.map((p, idx) => {
+                const pEv = state.evaluations[`${obs.id}::${athleteKey(p)}`];
+                const pM = computePlayerMetrics(p, pEv);
+                return `
+                  <div class="player-item ${p.ref ? `ref-${p.ref}` : ""} ${idx === obs.selectedAthleteIdx ? "active" : ""}" onclick="setAthlete(${obs.id}, ${idx})">
+                    <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+                      <span class="player-num">#${p.num}</span>
+                      <div><div class="player-name">${escapeHtml(p.name)}</div><div class="player-pos">${escapeHtml(p.pos)} · ${p.year}${p.ref ? `<span class="ref-badge">Ref. ${p.ref}</span>` : ""}</div></div>
+                    </div>
+                    <span class="score-pill ${pM.avg === null ? "empty" : ""}">${pM.avg === null ? "—" : pM.avg.toFixed(2)}</span>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </div>
+          <div class="card">
+            <div class="eval-header">
+              <div>
+                <div style="font-size:12px;color:var(--muted);">${escapeHtml(currentAthlete.team)} · Grupo ${currentAthlete.group} · Nasc.: ${currentAthlete.dob}</div>
+                <h3 style="margin:2px 0 0;font-size:19px;">#${currentAthlete.num} ${escapeHtml(currentAthlete.name)}</h3>
+                <div style="font-size:13px;color:var(--primary);font-weight:600;margin-top:2px;">Posição: ${escapeHtml(currentAthlete.pos)} · Grelha: ${isGK(currentAthlete) ? "Guarda-Redes" : "Jogador de Campo"}</div>
+              </div>
+              <div class="kpis">
+                <div class="kpi"><div class="kpi-label">Média Global</div><div class="kpi-val">${metrics.avg === null ? "—" : metrics.avg.toFixed(2)}</div></div>
+                <div class="kpi"><div class="kpi-label">Itens</div><div class="kpi-val">${metrics.filled}/${metrics.totalItems}</div></div>
+              </div>
+            </div>
+            <div class="legend-bar"><strong>Escala (1–7):</strong> 1–2 Mau · 3 Dificuldades · 4 Médio (Neutro) · 5 Positivo · 6 Muito bom · 7 Top (Atleta Seleção)</div>
+            ${dims.map(d => `
+              <div class="dim-block">
+                <div class="dim-title"><span>${d.label}</span><span style="color:var(--primary);">${d.totalLabel}: ${metrics.dimAvgs[d.key] === null ? "—" : metrics.dimAvgs[d.key].toFixed(2)}</span></div>
+                ${d.items.map(item => {
+                  const curVal = ev.scores ? ev.scores[item] : undefined;
+                  return `
+                    <div class="criterion-row">
+                      <span class="criterion-label">${escapeHtml(item)}</span>
+                      <div class="scale-group">
+                        ${[1,2,3,4,5,6,7].map(n => `<button class="scale-btn ${curVal === n ? "active" : ""}" onclick="setScore(${obs.id}, '${escapeHtml(evKey)}', '${escapeHtml(item)}', ${n})">${n}</button>`).join("")}
+                      </div>
+                    </div>
+                  `;
+                }).join("")}
+              </div>
+            `).join("")}
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:14px;">
+              <div>
+                <label style="display:block;font-size:12.5px;font-weight:700;margin-bottom:5px;">Nível (opcional — apenas atletas a referenciar)</label>
+                <select onchange="setLevel(${obs.id}, '${escapeHtml(evKey)}', this.value)">
+                  <option value="" ${!ev.level ? "selected" : ""}>Sem nível atribuído</option>
+                  <option value="1" ${ev.level === "1" ? "selected" : ""}>Nível 1 — Orientação Especializada</option>
+                  <option value="2" ${ev.level === "2" ? "selected" : ""}>Nível 2 — Alto Rendimento</option>
+                  <option value="3" ${ev.level === "3" ? "selected" : ""}>Nível 3 — Deteção Inicial</option>
+                </select>
+              </div>
+              <div>
+                <label style="display:block;font-size:12.5px;font-weight:700;margin-bottom:5px;">Avaliação Qualitativa</label>
+                <textarea rows="2" placeholder="Observações curtas..." onchange="setNotes(${obs.id}, '${escapeHtml(evKey)}', this.value)">${escapeHtml(ev.notes || "")}</textarea>
+              </div>
+            </div>
+            <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+              <button class="btn btn-danger-outline" onclick="clearAthleteEval(${obs.id}, '${escapeHtml(evKey)}')">Limpar este atleta</button>
+              <button class="btn btn-primary" onclick="nextAthlete(${obs.id}, ${teamPlayers.length})">Guardar e próximo jogador →</button>
+            </div>
           </div>
         </div>
       `;
     }
 
-    function openPlayerModal() {
-      const players = ATHLETES.filter(a => a.team === state.team);
-      document.getElementById("modalTitle").textContent = `${state.team} (${players.length} jogadores)`;
-      document.getElementById("modalList").innerHTML = players.map((p, i) => {
-        const m = computeMetrics(p, state.evaluations[`${state.obsId}::${athleteKey(p)}`]);
-        return `
-          <div class="player-row ${p.ref ? "ref-"+p.ref : ""}" onclick="state.athleteIdx=${i};saveState();closeModal();render();">
-            <div><strong>#${p.num} ${escapeHtml(p.name)}</strong><div style="font-size:11.5px;opacity:0.85;">${escapeHtml(p.pos)}${p.ref?" · Ref. "+p.ref:""}</div></div>
-            <strong>${m.avg===null?"—":m.avg.toFixed(2)}</strong>
-          </div>
-        `;
-      }).join("");
-      document.getElementById("playerModal").classList.add("open");
-    }
-    function closeModal() { document.getElementById("playerModal").classList.remove("open"); }
+    function renderFinalTab() {
+      document.getElementById("topbarTitle").textContent = "Médias Finais (5 Observadores)";
+      document.getElementById("topbarSub").textContent = "Consolidação automática em função da média de todos os observadores que avaliaram cada atleta";
+      document.getElementById("topbarActions").innerHTML = `<button class="btn btn-accent" onclick="exportCSV()">Exportar CSV</button>`;
 
-    function renderFinal() {
+      const teams = getTeams(state.finalFilterGroup);
       const rows = ATHLETES.filter(a => {
-        if (state.finalGroup !== "ALL" && a.group !== state.finalGroup) return false;
+        if (state.finalFilterGroup !== "ALL" && a.group !== state.finalFilterGroup) return false;
+        if (state.finalFilterTeam !== "ALL" && a.team !== state.finalFilterTeam) return false;
         if (state.finalSearch.trim()) {
           const q = state.finalSearch.toLowerCase();
           if (!a.name.toLowerCase().includes(q) && !a.team.toLowerCase().includes(q)) return false;
         }
         return true;
       }).map(a => {
-        const avgs = [1,2,3,4,5].map(id => computeMetrics(a, state.evaluations[`${id}::${athleteKey(a)}`]).avg).filter(v => typeof v === "number");
-        return { a, cnt: avgs.length, avg: avgs.length ? +(avgs.reduce((x,y)=>x+y,0)/avgs.length).toFixed(2) : null };
-      }).sort((x,y) => (y.avg ?? -1) - (x.avg ?? -1));
+        const key = athleteKey(a);
+        const obsAvgs = [1,2,3,4,5].map(id => computePlayerMetrics(a, state.evaluations[`${id}::${key}`]).avg);
+        const valid = obsAvgs.filter(v => typeof v === "number");
+        const finalAvg = valid.length ? +(valid.reduce((x,y) => x+y, 0) / valid.length).toFixed(2) : null;
+        return { athlete: a, obsAvgs, obsCount: valid.length, finalAvg };
+      }).sort((a, b) => {
+        if (b.finalAvg === null && a.finalAvg === null) return a.athlete.team.localeCompare(b.athlete.team, "pt") || a.athlete.num - b.athlete.num;
+        if (b.finalAvg === null) return -1;
+        if (a.finalAvg === null) return 1;
+        return b.finalAvg - a.finalAvg;
+      });
 
-      document.getElementById("viewRoot").innerHTML = `
+      document.getElementById("appContent").innerHTML = `
         <div class="card">
-          <div class="group-row">
-            ${["ALL","A","B","C"].map(g => `<button class="chip ${state.finalGroup===g?"active":""}" onclick="state.finalGroup='${g}';saveState();render();">${g==="ALL"?"Todos":"Grupo "+g}</button>`).join("")}
+          <div class="filters-bar">
+            <select onchange="state.finalFilterGroup=this.value;state.finalFilterTeam='ALL';saveState();render();">
+              <option value="ALL" ${state.finalFilterGroup==="ALL"?"selected":""}>Todos os Grupos</option>
+              <option value="A" ${state.finalFilterGroup==="A"?"selected":""}>Grupo A</option>
+              <option value="B" ${state.finalFilterGroup==="B"?"selected":""}>Grupo B</option>
+              <option value="C" ${state.finalFilterGroup==="C"?"selected":""}>Grupo C (incl. Guarda)</option>
+            </select>
+            <select onchange="state.finalFilterTeam=this.value;saveState();render();">
+              <option value="ALL">Todas as Seleções</option>
+              ${teams.map(t => `<option value="${escapeHtml(t.team)}" ${state.finalFilterTeam===t.team?"selected":""}>${escapeHtml(t.team)} (Grupo ${t.group})</option>`).join("")}
+            </select>
+            <input type="text" placeholder="Pesquisar atleta ou seleção..." value="${escapeHtml(state.finalSearch)}" oninput="state.finalSearch=this.value;saveState();render();" />
           </div>
-          <input type="search" placeholder="Pesquisar atleta ou seleção..." value="${escapeHtml(state.finalSearch)}" oninput="state.finalSearch=this.value;saveState();render();" />
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Seleção</th><th>Grupo</th><th>Nº</th><th>Atleta</th><th>Posição</th>
+                  ${state.observers.map(o => `<th class="num-col">${escapeHtml(o.name)}</th>`).join("")}
+                  <th class="num-col">Obs.</th><th class="num-col">Média Final</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${rows.map(r => `
+                  <tr>
+                    <td>${escapeHtml(r.athlete.team)}</td><td>${r.athlete.group}</td><td>${r.athlete.num}</td>
+                    <td><strong>${escapeHtml(r.athlete.name)}</strong></td><td>${escapeHtml(r.athlete.pos)}</td>
+                    ${r.obsAvgs.map(v => `<td class="num-col">${v === null ? "—" : v.toFixed(2)}</td>`).join("")}
+                    <td class="num-col">${r.obsCount}/5</td>
+                    <td class="num-col"><strong>${r.finalAvg === null ? "—" : r.finalAvg.toFixed(2)}</strong></td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
         </div>
-        ${rows.slice(0, 60).map((r, idx) => `
-          <div class="rank-card">
-            <div>
-              <div style="font-size:13.5px;font-weight:700;">${idx+1}. #${r.a.num} ${escapeHtml(r.a.name)}</div>
-              <div style="font-size:11.5px;color:var(--muted);">${escapeHtml(r.a.team)} · Grupo ${r.a.group} · ${r.cnt}/5 obs.</div>
-            </div>
-            <div class="rank-score">${r.avg===null?"—":r.avg.toFixed(2)}</div>
-          </div>
-        `).join("")}
       `;
     }
 
-    function renderTools() {
-      document.getElementById("viewRoot").innerHTML = `
-        <div class="card">
-          <h3 style="margin:0 0 10px;font-size:15px;">Nomes dos Observadores</h3>
-          ${state.observers.map(o => `
-            <div style="margin-bottom:8px;">
-              <input value="${escapeHtml(o.name)}" onchange="o.name=this.value.trim()||'Observador '+o.id;saveState();showToast('Nome guardado');" data-id="${o.id}" onblur="renameObs(${o.id}, this.value)" />
-            </div>
-          `).join("")}
-        </div>
-        <div class="card">
-          <button class="btn btn-accent" style="width:100%;margin-bottom:8px;" onclick="exportCSV()">Exportar Médias (CSV)</button>
-          <button class="btn btn-danger" style="width:100%;" onclick="if(confirm('Limpar avaliações locais?')){state=defaultState();saveState();render();showToast('Limpo');}">Limpar Avaliações Locais</button>
-        </div>
-      `;
-    }
-
-    function renameObs(id, val) { const o = state.observers.find(x => x.id === id); if (o) { o.name = (val||"").trim() || `Observador ${id}`; saveState(); } }
-    function toggleScore(evKey, item, val) {
+    function renameObserver(obsId, name) { const obs = state.observers.find(o => o.id === obsId); if (obs) obs.name = (name || "").trim() || `Observador ${obsId}`; saveState(); render(); showToast("Nome do observador atualizado"); }
+    function setGroup(obsId, g) { const obs = state.observers.find(o => o.id === obsId); obs.selectedGroup = g; obs.selectedAthleteIdx = 0; saveState(); render(); }
+    function setTeam(obsId, team) { const obs = state.observers.find(o => o.id === obsId); obs.selectedTeam = team; obs.selectedAthleteIdx = 0; saveState(); render(); }
+    function setAthlete(obsId, idx) { const obs = state.observers.find(o => o.id === obsId); obs.selectedAthleteIdx = idx; saveState(); render(); }
+    function setScore(obsId, evKey, item, val) {
       if (!state.evaluations[evKey]) state.evaluations[evKey] = { scores: {}, level: "", notes: "" };
-      state.evaluations[evKey].scores[item] = state.evaluations[evKey].scores[item] === val ? undefined : val;
+      const cur = state.evaluations[evKey].scores[item];
+      state.evaluations[evKey].scores[item] = cur === val ? undefined : val;
       saveState(); render();
     }
-    function setNote(evKey, val) { if (!state.evaluations[evKey]) state.evaluations[evKey] = { scores: {}, level: "", notes: "" }; state.evaluations[evKey].notes = val; saveState(); showToast("Nota guardada"); }
-    function saveEval(evKey) {
-      if (!state.evaluations[evKey]) state.evaluations[evKey] = { scores: {}, level: "", notes: "" };
-      const ta = document.querySelector("textarea");
-      if (ta) state.evaluations[evKey].notes = ta.value;
-      saveState();
-      render();
-      showToast("Avaliação guardada");
-    }
-    function clearEval(evKey) { delete state.evaluations[evKey]; saveState(); render(); showToast("Limpo"); }
-    function nextPlayer(total) { state.athleteIdx = (state.athleteIdx + 1) % total; saveState(); render(); showToast("Próximo jogador"); }
+    function setLevel(obsId, evKey, level) { if (!state.evaluations[evKey]) state.evaluations[evKey] = { scores: {}, level: "", notes: "" }; state.evaluations[evKey].level = level; saveState(); showToast("Nível guardado"); }
+    function setNotes(obsId, evKey, notes) { if (!state.evaluations[evKey]) state.evaluations[evKey] = { scores: {}, level: "", notes: "" }; state.evaluations[evKey].notes = notes; saveState(); showToast("Nota qualitativa guardada"); }
+    function clearAthleteEval(obsId, evKey) { delete state.evaluations[evKey]; saveState(); render(); showToast("Avaliação do atleta limpa"); }
+    function nextAthlete(obsId, total) { const obs = state.observers.find(o => o.id === obsId); obs.selectedAthleteIdx = (obs.selectedAthleteIdx + 1) % total; saveState(); render(); showToast("Avaliação guardada"); }
     function exportCSV() {
-      const headers = ["Selecao","Grupo","Numero","Nome","Posicao","Obs1","Obs2","Obs3","Obs4","Obs5","Num_Obs","Media_Final"];
+      const headers = ["Selecao","Grupo","Numero","Nome","Posicao",...state.observers.map(o => o.name),"Num_Observadores","Media_Final"];
       const lines = [headers.join(";")];
       ATHLETES.forEach(a => {
-        const avgs = [1,2,3,4,5].map(id => computeMetrics(a, state.evaluations[`${id}::${athleteKey(a)}`]).avg);
-        const valid = avgs.filter(v => typeof v === "number");
-        lines.push([a.team,a.group,a.num,`"${a.name.replace(/"/g,'""')}"`,a.pos,...avgs.map(v=>v===null?"":v.toFixed(2)),valid.length,valid.length?(valid.reduce((x,y)=>x+y,0)/valid.length).toFixed(2):""].join(";"));
+        const key = athleteKey(a);
+        const obsAvgs = [1,2,3,4,5].map(id => computePlayerMetrics(a, state.evaluations[`${id}::${key}`]).avg);
+        const valid = obsAvgs.filter(v => typeof v === "number");
+        const finalAvg = valid.length ? (valid.reduce((x,y)=>x+y,0)/valid.length).toFixed(2) : "";
+        lines.push([a.team, a.group, a.num, `"${a.name.replace(/"/g, '""')}"`, a.pos, ...obsAvgs.map(v => v === null ? "" : v.toFixed(2)), valid.length, finalAvg].join(";"));
       });
-      const blob = new Blob(["\uFEFF"+lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
       const url = URL.createObjectURL(blob);
-      const a = document.createElement("a"); a.href = url; a.download = "medias_finais_mobile.csv"; a.click(); URL.revokeObjectURL(url);
+      const link = document.createElement("a"); link.href = url; link.download = "medias_finais_futsal_sub15.csv"; link.click(); URL.revokeObjectURL(url);
       showToast("CSV exportado");
     }
+    function resetAll() { state = defaultState(); saveState(); render(); showToast("Avaliações locais limpas"); }
 
     render();
   </script>
